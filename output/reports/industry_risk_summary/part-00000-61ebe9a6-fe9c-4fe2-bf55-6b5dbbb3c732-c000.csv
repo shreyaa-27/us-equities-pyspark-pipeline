@@ -1,0 +1,5 @@
+exchange_code,clean_count,avg_daily_return_pct,avg_intraday_volatility_pct,worst_drawdown_pct,corp_action_events,extreme_move_days_gt50pct,zero_volume_days
+NASDAQ,11117201,0.0693,4.6752,-100.0,553,6194,737249
+NYSE,10158091,0.0314,2.8965,-100.0,1041,387,190071
+NYSE A,971306,0.0547,5.231,-100.0,90,880,125081
+OTC,2491295,2.1149,10.6656,-100.0,245,11991,524071

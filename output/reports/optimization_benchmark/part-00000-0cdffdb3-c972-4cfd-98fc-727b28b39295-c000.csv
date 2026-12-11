@@ -1,0 +1,3 @@
+workload,naive_approach,naive_sec,optimized_approach,optimized_sec,speedup_x
+A. CSV Profiling (NYSE A 1.02M rows),inferSchema + 9 scans,1.978,Explicit Schema + 1-pass agg,0.405,4.89
+B. Query 2a (Full 24.7M Parquet),groupBy + Self-Join,0.795,Single-Pass Window + Pruning,0.369,2.16

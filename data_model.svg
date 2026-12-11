@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="780" viewBox="0 0 1440 780" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif">
+  <defs>
+    <style>
+      .title { font-size: 16px; font-weight: 700; fill: #1e293b; }
+      .subtitle { font-size: 12px; fill: #475569; }
+      .hdr { font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .row { font-size: 12px; fill: #1e293b; }
+      .pk { font-size: 12px; font-weight: 700; fill: #0f172a; }
+      .sep { font-size: 11px; font-style: italic; fill: #64748b; }
+      .card-label { font-size: 11px; font-weight: 600; fill: #334155; }
+    </style>
+    <marker id="one" viewBox="0 0 12 12" refX="6" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <line x1="6" y1="1" x2="6" y2="11" stroke="#334155" stroke-width="1.8"/>
+    </marker>
+    <marker id="many" viewBox="0 0 14 12" refX="12" refY="6" markerWidth="12" markerHeight="12" orient="auto">
+      <path d="M0,6 L12,1 M0,6 L12,11 M0,6 L12,6" stroke="#334155" stroke-width="1.6" fill="none"/>
+    </marker>
+  </defs>
+
+  <rect width="1440" height="780" fill="#f8fafc"/>
+
+  <!-- Banner -->
+  <rect x="280" y="18" width="880" height="58" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="720" y="42" text-anchor="middle" class="title">US Equities Multi-Exchange Data Model (Star Schema)</text>
+  <text x="720" y="62" text-anchor="middle" class="subtitle">Sources: NASDAQ (1962-2024) | NYSE (1962-2024) | NYSE A (1973-2024) | OTC (1972-2024) — 24.74M Clean Records</text>
+
+  <!-- dim_exchange -->
+  <g transform="translate(40,115)">
+    <rect width="310" height="152" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+    <rect width="310" height="30" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="155" y="20" text-anchor="middle" class="hdr">dim_exchange (Dimension)</text>
+    <rect x="1" y="30" width="308" height="24" fill="#f1f5f9"/>
+    <text x="12" y="47" class="pk">PK  exchange_id : INT</text>
+    <text x="12" y="71" class="row">UK  exchange_code : STRING (NOT NULL)</text>
+    <text x="12" y="95" class="row">      exchange_name : STRING</text>
+    <text x="12" y="119" class="row">      country : STRING ('USA')</text>
+    <text x="12" y="143" class="row">      source_file : STRING</text>
+  </g>
+
+  <!-- dim_ticker -->
+  <g transform="translate(40,325)">
+    <rect width="310" height="152" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+    <rect width="310" height="30" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="155" y="20" text-anchor="middle" class="hdr">dim_ticker (Dimension)</text>
+    <rect x="1" y="30" width="308" height="24" fill="#f1f5f9"/>
+    <text x="12" y="47" class="pk">PK  ticker_id : BIGINT</text>
+    <text x="12" y="71" class="row">UK  ticker : STRING (NOT NULL)</text>
+    <text x="12" y="95" class="row">      exchange_count : INT</text>
+    <text x="12" y="119" class="row">      first_trade_date : DATE</text>
+    <text x="12" y="143" class="row">      last_trade_date : DATE</text>
+  </g>
+
+  <!-- dim_date -->
+  <g transform="translate(40,535)">
+    <rect width="310" height="176" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+    <rect width="310" height="30" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="155" y="20" text-anchor="middle" class="hdr">dim_date (Dimension)</text>
+    <rect x="1" y="30" width="308" height="24" fill="#f1f5f9"/>
+    <text x="12" y="47" class="pk">PK  date_key : INT (YYYYMMDD)</text>
+    <text x="12" y="71" class="row">UK  trade_date : DATE (NOT NULL)</text>
+    <text x="12" y="95" class="row">      year : SMALLINT</text>
+    <text x="12" y="119" class="row">      quarter : TINYINT</text>
+    <text x="12" y="143" class="row">      month : TINYINT</text>
+    <text x="12" y="167" class="row">      day_of_week : TINYINT</text>
+  </g>
+
+  <!-- fact_daily_stock_prices -->
+  <g transform="translate(480,115)">
+    <rect width="430" height="518" rx="6" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
+    <rect width="430" height="30" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+    <text x="215" y="20" text-anchor="middle" class="hdr">fact_daily_stock_prices (Fact Table - Partitioned Parquet)</text>
+    <rect x="1" y="30" width="428" height="72" fill="#fffbeb"/>
+    <text x="12" y="47" class="pk">PK, FK  trade_date : DATE  -&gt; dim_date.trade_date</text>
+    <text x="12" y="71" class="pk">PK, FK  ticker : STRING    -&gt; dim_ticker.ticker</text>
+    <text x="12" y="95" class="pk">PK, FK  exchange_code : STRING -&gt; dim_exchange.exchange_code</text>
+    <text x="12" y="121" class="row">open_price : DOUBLE (&gt; 0)</text>
+    <text x="12" y="145" class="row">high_price : DOUBLE (&gt;= low, open, close)</text>
+    <text x="12" y="169" class="row">low_price : DOUBLE (&gt; 0, &lt;= high, open, close)</text>
+    <text x="12" y="193" class="row">close_price : DOUBLE (&gt; 0)</text>
+    <text x="12" y="217" class="row">adj_close_price : DOUBLE (&gt; 0)</text>
+    <text x="12" y="241" class="row">volume : BIGINT (&gt;= 0)</text>
+    <rect x="1" y="252" width="428" height="22" fill="#f1f5f9"/>
+    <text x="215" y="267" text-anchor="middle" class="sep">Derived Industry Metrics &amp; Quant Risk Flags (Requirement 1f)</text>
+    <text x="12" y="292" class="row">daily_profit : DOUBLE (close - open)</text>
+    <text x="12" y="316" class="row">daily_return_pct : DOUBLE ((close - open) / open * 100)</text>
+    <text x="12" y="340" class="row">intraday_range : DOUBLE (high - low)</text>
+    <text x="12" y="364" class="row">intraday_volatility_pct : DOUBLE ((high - low) / open * 100)</text>
+    <text x="12" y="388" class="row">dollar_volume : DOUBLE (close * volume)</text>
+    <text x="12" y="412" class="row">sma_20 : DOUBLE | trend_signal : STRING</text>
+    <text x="12" y="436" class="row">running_peak_close : DOUBLE | drawdown_pct : DOUBLE</text>
+    <text x="12" y="460" class="row">is_corp_action_flag | is_extreme_move_flag | is_zero_volume_flag</text>
+    <text x="12" y="484" class="row">year : INT (Parquet Partition Key alongside exchange_code)</text>
+  </g>
+
+  <!-- agg_multi_exchange_volume -->
+  <g transform="translate(1030,150)">
+    <rect width="370" height="176" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="1.6"/>
+    <rect width="370" height="30" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+    <text x="185" y="20" text-anchor="middle" class="hdr">agg_multi_exchange_volume (Query 2b Mart)</text>
+    <rect x="1" y="30" width="368" height="24" fill="#f1f5f9"/>
+    <text x="12" y="47" class="pk">PK, FK  ticker : STRING -&gt; dim_ticker.ticker</text>
+    <text x="12" y="71" class="row">NASDAQ_Volumne : BIGINT</text>
+    <text x="12" y="95" class="row">NYSE_Volume : BIGINT</text>
+    <text x="12" y="119" class="row">NYSE_A_Volume : BIGINT</text>
+    <text x="12" y="143" class="row">OTC_Volume : BIGINT</text>
+    <text x="12" y="167" class="row">highest_vol_exchange : STRING</text>
+  </g>
+
+  <!-- quarantine_bad_records -->
+  <g transform="translate(1030,375)">
+    <rect width="370" height="162" rx="6" fill="#ffffff" stroke="#dc2626" stroke-width="1.6"/>
+    <rect width="370" height="30" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+    <text x="185" y="20" text-anchor="middle" class="hdr">quarantine_bad_records (Dead-Letter Parquet)</text>
+    <text x="12" y="52" class="row">raw_date : STRING | raw_ticker : STRING | raw_exchange : STRING</text>
+    <text x="12" y="76" class="row">open_price..adj_close_price : DOUBLE (nullable)</text>
+    <text x="12" y="100" class="row">volume : BIGINT (nullable)</text>
+    <rect x="1" y="110" width="368" height="24" fill="#fef2f2"/>
+    <text x="12" y="127" class="pk">rejection_reason : STRING (NOT NULL)</text>
+    <text x="12" y="150" class="sep">Captures all rejected rows (STRUCTURAL, PRICE&lt;=0, OHLC)</text>
+  </g>
+
+  <!-- Relationships -->
+  <!-- dim_exchange -> fact -->
+  <path d="M350,180 L480,204" fill="none" stroke="#334155" stroke-width="1.6" marker-start="url(#one)" marker-end="url(#many)"/>
+  <text x="415" y="182" text-anchor="middle" class="card-label">1 : N</text>
+
+  <!-- dim_ticker -> fact -->
+  <path d="M350,390 L430,390 L430,180 L480,180" fill="none" stroke="#334155" stroke-width="1.6" marker-start="url(#one)" marker-end="url(#many)"/>
+  <text x="392" y="382" text-anchor="middle" class="card-label">1 : N</text>
+
+  <!-- dim_date -> fact -->
+  <path d="M350,600 L452,600 L452,156 L480,156" fill="none" stroke="#334155" stroke-width="1.6" marker-start="url(#one)" marker-end="url(#many)"/>
+  <text x="402" y="592" text-anchor="middle" class="card-label">1 : N</text>
+
+  <!-- fact -> agg_multi_exchange_volume -->
+  <path d="M910,180 L970,180 L970,232 L1030,232" fill="none" stroke="#6d28d9" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#one)"/>
+  <text x="970" y="170" text-anchor="middle" class="card-label">N : 0..1 (&gt;=2 exch)</text>
+</svg>

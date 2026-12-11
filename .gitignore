@@ -1,0 +1,20 @@
+# Virtual environment & Python caches
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Raw input CSVs (~1.6 GB, exceeds GitHub 100 MB limit)
+NASDAQ 1962-2024.csv
+NYSE 1962-2024.csv
+NYSE A 1973-2024.csv
+OTC 1972-2024.csv
+
+# Large Parquet warehouse (~1.2 GB)
+output/warehouse/
+output_colab/
+
+# Spark metadata & OS artifacts
+*.crc
+_SUCCESS
+.DS_Store

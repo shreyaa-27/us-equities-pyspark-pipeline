@@ -1,0 +1,205 @@
+<mxfile host="app.diagrams.net" modified="2026-12-11T15:00:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="stock-market-data-model" name="US Stock Market Star Schema">
+    <mxGraphModel dx="1420" dy="860" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title Banner -->
+        <mxCell id="title_box" value="US Equities Multi-Exchange Data Model (Star Schema)&#xa;Sources: NASDAQ (1962-2024), NYSE (1962-2024), NYSE A (1973-2024), OTC (1972-2024)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=14;align=center;" vertex="1" parent="1">
+          <mxGeometry x="380" y="20" width="760" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- dim_exchange -->
+        <mxCell id="dim_exchange" value="dim_exchange (Dimension)" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="60" y="130" width="300" height="148" as="geometry" />
+        </mxCell>
+        <mxCell id="dim_exchange_1" value="PK  exchange_id : INT" style="text;strokeColor=none;fillColor=#f5f5f5;align=left;verticalAlign=middle;spacingLeft=8;fontSize=12;fontStyle=1;" vertex="1" parent="dim_exchange">
+          <mxGeometry y="28" width="300" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="dim_exchange_2" value="UK  exchange_code : STRING (NOT NULL)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontSize=12;" vertex="1" parent="dim_exchange">
+          <mxGeometry y="52" width="300" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="dim_exchange_3" value="      exchange_name : STRING" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontSize=12;" vertex="1" parent="dim_exchange">
+          <mxGeometry y="76" width="300" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="dim_exchange_4" value="      country : STRING ('USA')" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontSize=12;" vertex="1" parent="dim_exchange">
+          <mxGeometry y="100" width="300" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="dim_exchange_5" value="      source_file : STRING" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontSize=12;" vertex="1" parent="dim_exchange">
+          <mxGeometry y="124" width="300" height="24" as="geometry" />
+        </mxCell>
+
+        <!-- dim_ticker -->
+        <mxCell id="dim_ticker" value="dim_ticker (Dimension)" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="60" y="340" width="300" height="148" as="geometry" />
+        </mxCell>
+        <mxCell id="dim_ticker_1" value="PK  ticker_id : BIGINT" style="text;strokeColor=none;fillColor=#f5f5f5;align=left;verticalAlign=middle;spacingLeft=8;fontSize=12;fontStyle=1;" vertex="1" parent="dim_ticker">
+          <mxGeometry y="28" width="300" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="dim_ticker_2" value="UK  ticker : STRING (NOT NULL)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontSize=12;" vertex="1" parent="dim_ticker">
+          <mxGeometry y="52" width="300" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="dim_ticker_3" value="      exchange_count : INT" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontSize=12;" vertex="1" parent="dim_ticker">
+          <mxGeometry y="76" width="300" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="dim_ticker_4" value="      first_trade_date : DATE" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontSize=12;" vertex="1" parent="dim_ticker">
+          <mxGeometry y="100" width="300" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="dim_ticker_5" value="      last_trade_date : DATE" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontSize=12;" vertex="1" parent="dim_ticker">
+          <mxGeometry y="124" width="300" height="24" as="geometry" />
+        </mxCell>
+
+        <!-- dim_date -->
+        <mxCell id="dim_date" value="dim_date (Dimension)" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="60" y="550" width="300" height="172" as="geometry" />
+        </mxCell>
+        <mxCell id="dim_date_1" value="PK  date_key : INT (YYYYMMDD)" style="text;strokeColor=none;fillColor=#f5f5f5;align=left;verticalAlign=middle;spacingLeft=8;fontSize=12;fontStyle=1;" vertex="1" parent="dim_date">
+          <mxGeometry y="28" width="300" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="dim_date_2" value="UK  trade_date : DATE (NOT NULL)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontSize=12;" vertex="1" parent="dim_date">
+          <mxGeometry y="52" width="300" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="dim_date_3" value="      year : SMALLINT" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontSize=12;" vertex="1" parent="dim_date">
+          <mxGeometry y="76" width="300" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="dim_date_4" value="      quarter : TINYINT" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontSize=12;" vertex="1" parent="dim_date">
+          <mxGeometry y="100" width="300" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="dim_date_5" value="      month : TINYINT" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontSize=12;" vertex="1" parent="dim_date">
+          <mxGeometry y="124" width="300" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="dim_date_6" value="      day_of_week : TINYINT" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontSize=12;" vertex="1" parent="dim_date">
+          <mxGeometry y="148" width="300" height="24" as="geometry" />
+        </mxCell>
+
+        <!-- fact_daily_stock_prices -->
+        <mxCell id="fact_prices" value="fact_daily_stock_prices (Fact Table)" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="520" y="130" width="380" height="484" as="geometry" />
+        </mxCell>
+        <mxCell id="fact_1" value="PK, FK  trade_date : DATE -&gt; dim_date.trade_date" style="text;strokeColor=none;fillColor=#fcf8e3;align=left;verticalAlign=middle;spacingLeft=8;fontSize=12;fontStyle=1;" vertex="1" parent="fact_prices">
+          <mxGeometry y="28" width="380" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="fact_2" value="PK, FK  ticker : STRING -&gt; dim_ticker.ticker" style="text;strokeColor=none;fillColor=#fcf8e3;align=left;verticalAlign=middle;spacingLeft=8;fontSize=12;fontStyle=1;" vertex="1" parent="fact_prices">
+          <mxGeometry y="52" width="380" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="fact_3" value="PK, FK  exchange_code : STRING -&gt; dim_exchange.exchange_code" style="text;strokeColor=none;fillColor=#fcf8e3;align=left;verticalAlign=middle;spacingLeft=8;fontSize=12;fontStyle=1;" vertex="1" parent="fact_prices">
+          <mxGeometry y="76" width="380" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="fact_4" value="          open_price : DOUBLE (&gt; 0)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontSize=12;" vertex="1" parent="fact_prices">
+          <mxGeometry y="100" width="380" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="fact_5" value="          high_price : DOUBLE (&gt;= low, open, close)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontSize=12;" vertex="1" parent="fact_prices">
+          <mxGeometry y="124" width="380" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="fact_6" value="          low_price : DOUBLE (&gt; 0, &lt;= high, open, close)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontSize=12;" vertex="1" parent="fact_prices">
+          <mxGeometry y="148" width="380" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="fact_7" value="          close_price : DOUBLE (&gt; 0)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontSize=12;" vertex="1" parent="fact_prices">
+          <mxGeometry y="172" width="380" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="fact_8" value="          adj_close_price : DOUBLE (&gt; 0)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontSize=12;" vertex="1" parent="fact_prices">
+          <mxGeometry y="196" width="380" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="fact_9" value="          volume : BIGINT (&gt;= 0)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontSize=12;" vertex="1" parent="fact_prices">
+          <mxGeometry y="220" width="380" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="fact_sep" value="--- Derived Industry Metrics (Req f) ---" style="text;strokeColor=none;fillColor=#f5f5f5;align=center;verticalAlign=middle;fontSize=11;fontStyle=2;" vertex="1" parent="fact_prices">
+          <mxGeometry y="244" width="380" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="fact_10" value="          daily_profit : DOUBLE (close - open)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontSize=12;" vertex="1" parent="fact_prices">
+          <mxGeometry y="268" width="380" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="fact_11" value="          daily_return_pct : DOUBLE ((close - open)/open * 100)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontSize=12;" vertex="1" parent="fact_prices">
+          <mxGeometry y="292" width="380" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="fact_12" value="          intraday_range : DOUBLE (high - low)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontSize=12;" vertex="1" parent="fact_prices">
+          <mxGeometry y="316" width="380" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="fact_13" value="          intraday_volatility_pct : DOUBLE ((high - low)/open * 100)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontSize=12;" vertex="1" parent="fact_prices">
+          <mxGeometry y="340" width="380" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="fact_14" value="          dollar_volume : DOUBLE (close * volume)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontSize=12;" vertex="1" parent="fact_prices">
+          <mxGeometry y="364" width="380" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="fact_15" value="          sma_20 : DOUBLE | trend_signal : STRING" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontSize=12;" vertex="1" parent="fact_prices">
+          <mxGeometry y="388" width="380" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="fact_16" value="          running_peak_close : DOUBLE | drawdown_pct : DOUBLE" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontSize=12;" vertex="1" parent="fact_prices">
+          <mxGeometry y="412" width="380" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="fact_17" value="          is_corp_action_flag, is_extreme_move_flag, is_zero_volume_flag" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontSize=12;" vertex="1" parent="fact_prices">
+          <mxGeometry y="436" width="380" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="fact_18" value="          year : INT (Parquet partition key)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontSize=12;" vertex="1" parent="fact_prices">
+          <mxGeometry y="460" width="380" height="24" as="geometry" />
+        </mxCell>
+
+        <!-- agg_multi_exchange_volume -->
+        <mxCell id="agg_vol" value="agg_multi_exchange_volume (Analytics Mart)" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="180" width="340" height="172" as="geometry" />
+        </mxCell>
+        <mxCell id="agg_1" value="PK, FK  ticker : STRING -&gt; dim_ticker.ticker" style="text;strokeColor=none;fillColor=#f5f5f5;align=left;verticalAlign=middle;spacingLeft=8;fontSize=12;fontStyle=1;" vertex="1" parent="agg_vol">
+          <mxGeometry y="28" width="340" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="agg_2" value="          NASDAQ_Volumne : BIGINT" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontSize=12;" vertex="1" parent="agg_vol">
+          <mxGeometry y="52" width="340" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="agg_3" value="          NYSE_Volume : BIGINT" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontSize=12;" vertex="1" parent="agg_vol">
+          <mxGeometry y="76" width="340" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="agg_4" value="          NYSE_A_Volume : BIGINT" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontSize=12;" vertex="1" parent="agg_vol">
+          <mxGeometry y="100" width="340" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="agg_5" value="          OTC_Volume : BIGINT" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontSize=12;" vertex="1" parent="agg_vol">
+          <mxGeometry y="124" width="340" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="agg_6" value="          highest_vol_exchange : STRING" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontSize=12;" vertex="1" parent="agg_vol">
+          <mxGeometry y="148" width="340" height="24" as="geometry" />
+        </mxCell>
+
+        <!-- quarantine_bad_records -->
+        <mxCell id="quarantine_tbl" value="quarantine_bad_records (Dead-Letter Table)" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="420" width="340" height="172" as="geometry" />
+        </mxCell>
+        <mxCell id="q_1" value="          raw_date : STRING" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontSize=12;" vertex="1" parent="quarantine_tbl">
+          <mxGeometry y="28" width="340" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="q_2" value="          raw_ticker : STRING" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontSize=12;" vertex="1" parent="quarantine_tbl">
+          <mxGeometry y="52" width="340" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="q_3" value="          raw_exchange : STRING" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontSize=12;" vertex="1" parent="quarantine_tbl">
+          <mxGeometry y="76" width="340" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="q_4" value="          open..adj_close : DOUBLE | volume : BIGINT" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontSize=12;" vertex="1" parent="quarantine_tbl">
+          <mxGeometry y="100" width="340" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="q_5" value="          rejection_reason : STRING (NOT NULL)" style="text;strokeColor=none;fillColor=#fff2f2;align=left;verticalAlign=middle;spacingLeft=8;fontSize=12;fontStyle=1;" vertex="1" parent="quarantine_tbl">
+          <mxGeometry y="124" width="340" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="q_6" value="          (Audit trail for 1.12M rejected rows)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11;fontStyle=2;" vertex="1" parent="quarantine_tbl">
+          <mxGeometry y="148" width="340" height="24" as="geometry" />
+        </mxCell>
+
+        <!-- Relationships -->
+        <mxCell id="rel_exch_fact" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;startArrow=ERone;endArrow=ERmany;startFill=0;endFill=0;strokeWidth=1.5;" edge="1" parent="1" source="dim_exchange_2" target="fact_3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_ticker_fact" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;startArrow=ERone;endArrow=ERmany;startFill=0;endFill=0;strokeWidth=1.5;" edge="1" parent="1" source="dim_ticker_2" target="fact_2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_date_fact" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;startArrow=ERone;endArrow=ERmany;startFill=0;endFill=0;strokeWidth=1.5;" edge="1" parent="1" source="dim_date_2" target="fact_1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="460" y="614" />
+              <mxPoint x="460" y="170" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_fact_agg" value="N : 0..1 (&gt;=2 exch)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;startArrow=ERmany;endArrow=ERzeroToOne;startFill=0;endFill=0;strokeWidth=1.5;dashed=1;" edge="1" parent="1" source="fact_2" target="agg_1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
